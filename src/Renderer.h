@@ -15,13 +15,15 @@ private:
     int foodPosX{}, foodPosY{};
     static constexpr float FOOD_RADIUS = 15.0f;
 
+    Environment environment;
+
 public:
     Renderer(int width, int height, const char* title);
     ~Renderer();
 
-    void DrawFood(const Environment& environment);
+    void DrawFood();
 
     static void DrawGrid2D(int startX, int startY, int cols, int rows, int cellSize, Color color);
 
-    void Run(const Environment& environment);
+    void Run();
 };

@@ -3,8 +3,6 @@
 
 int main() {
     Renderer renderer(700, 700, "SurvivalAI");
-    Environment environment;
-    environment.print();
-    renderer.Run(environment);
+    renderer.Run();
     return 0;
 }

@@ -13,12 +13,12 @@ Renderer::~Renderer() {
     CloseWindow();
 }
 
-void Renderer::DrawFood(const Environment& environment) {
+void Renderer::DrawFood() {
     for (int x = 0; x < environment.GetWorld().size(); x++) {
         for (int y = 0; y < environment.GetWorld().size(); y++) {
-            if (environment.GetWorld()[x][y] == Environment::CellStatus::Food) {
-                foodPosX = (x + 1) * CELL_SIZE + 25;
-                foodPosY = (y + 1) * CELL_SIZE + 25;
+            if (environment.GetCellStatus(x, y) == Environment::CellStatus::Food) {
+                foodPosX = x * CELL_SIZE + (CELL_SIZE/2);
+                foodPosY = (y + 1) * CELL_SIZE + (CELL_SIZE/2);
                 DrawCircle(foodPosX, foodPosY, FOOD_RADIUS, GREEN);
             }
         }
@@ -33,12 +33,13 @@ void Renderer::DrawGrid2D(int startX, int startY, int cols, int rows, int cellSi
         DrawLine(startX + i * cellSize, startY, startX + i * cellSize, startY + rows * cellSize, color);
 }
 
-void Renderer::Run(const Environment& environment) {
+void Renderer::Run() {
+    environment.print();
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(DARKGRAY);
         DrawGrid2D(0, HUD_HEIGHT, cols, rows, CELL_SIZE, GRAY);
-        DrawFood(environment);
+        DrawFood();
         EndDrawing();
     }
 }
