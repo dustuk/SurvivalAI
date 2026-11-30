@@ -24,7 +24,9 @@ Environment::Environment() : gen(rd()) {
         world[y][x] = CellStatus::Food;
 
     }
+}
 
+void Environment::print() const {
     for (const auto& row : world) {
         for (const auto& cell : row) {
             switch (cell) {
