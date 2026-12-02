@@ -25,6 +25,18 @@ void Renderer::DrawFood() {
     }
 }
 
+void Renderer::DrawAgent() {
+    for (int x = 0; x < environment.GetWorld().size(); x++) {
+        for (int y = 0; y < environment.GetWorld().size(); y++) {
+            if (environment.GetCellStatus(x, y) == Environment::CellStatus::Agent) {
+                agentPosX = x * CELL_SIZE;
+                agentPosY = (y + 1) * CELL_SIZE;
+                DrawRectangle(agentPosX, agentPosY, AGENT_WIDTH, AGENT_HEIGHT, BLUE);
+            }
+        }
+    }
+}
+
 void Renderer::DrawGrid2D(int startX, int startY, int cols, int rows, int cellSize, Color color) {
     for (int i = 0; i <= rows; i++)
         DrawLine(startX, startY + i * cellSize, startX + cols * cellSize, startY + i * cellSize, color);
@@ -34,12 +46,14 @@ void Renderer::DrawGrid2D(int startX, int startY, int cols, int rows, int cellSi
 }
 
 void Renderer::Run() {
+    environment.Update();
     environment.print();
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(DARKGRAY);
         DrawGrid2D(0, HUD_HEIGHT, cols, rows, CELL_SIZE, GRAY);
         DrawFood();
+        DrawAgent();
         EndDrawing();
     }
 }

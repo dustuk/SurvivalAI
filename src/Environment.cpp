@@ -26,6 +26,7 @@ Environment::Environment() : gen(rd()) {
     }
 }
 
+
 void Environment::print() const {
     for (const auto& row : world) {
         for (const auto& cell : row) {
@@ -45,5 +46,13 @@ void Environment::print() const {
         }
         std::cout << '\n';
     }
+    std::cout << "\n";
+}
+
+void Environment::Update() {
+    agentPosX = agent.GetAgentPosX();
+    agentPosY = agent.GetAgentPosY();
+
+    world[agentPosY][agentPosX] = CellStatus::Agent;
 }
 
