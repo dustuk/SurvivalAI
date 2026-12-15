@@ -50,9 +50,14 @@ void Environment::print() const {
 }
 
 void Environment::Update() {
+    world[agentPosY][agentPosX] = CellStatus::Empty;
+
+    agent.Update();
+
     agentPosX = agent.GetAgentPosX();
     agentPosY = agent.GetAgentPosY();
 
     world[agentPosY][agentPosX] = CellStatus::Agent;
+
 }
 

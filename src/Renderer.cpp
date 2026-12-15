@@ -46,9 +46,9 @@ void Renderer::DrawGrid2D(int startX, int startY, int cols, int rows, int cellSi
 }
 
 void Renderer::Run() {
-    environment.Update();
     environment.print();
     while (!WindowShouldClose()) {
+        environment.Update();
         BeginDrawing();
         ClearBackground(DARKGRAY);
         DrawGrid2D(0, HUD_HEIGHT, cols, rows, CELL_SIZE, GRAY);
