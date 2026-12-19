@@ -11,9 +11,10 @@ SurvivalAI is a learning-focused project designed to visualize how an autonomous
 ```text
 SurvivalAI/
 ├── src/
+│   ├── Config.h           # Shared world dimensions and Q-table constants
 │   ├── main.cpp           # Application entry point and main simulation loop
-│   ├── Environment.h/cpp  # World grid, states, rewards, and simulation rules
-│   ├── Agent.h/cpp        # Q-learning algorithm, Q-table updates, and action selection
+│   ├── Environment.h/cpp  # World grid, dynamic food respawn, episode resets, and relative state calculation
+│   ├── Agent.h/cpp        # Q-table storage, learning hyperparameters, position/respawn, and movement logic
 │   └── Renderer.h/cpp     # Real-time 2D rendering using Raylib
 ├── CMakeLists.txt         # CMake build configuration
 ├── LICENSE                # Project license
