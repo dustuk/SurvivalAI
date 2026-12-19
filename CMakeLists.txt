@@ -12,6 +12,7 @@ add_executable(SurvivalAI src/main.cpp
         src/Agent.cpp
         src/Agent.h
         src/Environment.cpp
-        src/Environment.h)
+        src/Environment.h
+        src/Config.h)
 
 target_link_libraries(SurvivalAI PRIVATE raylib)

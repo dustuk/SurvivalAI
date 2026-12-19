@@ -3,12 +3,15 @@
 //
 
 #include "Agent.h"
-#include "Environment.h"
+
+Agent::Agent() : gen(rd()),  QTable(TOTAL_STATES)  {
+    Respawn();
+}
 
 
-Agent::Agent() : gen(rd()) {
-    std::uniform_int_distribution<> randPosX(0, Environment::WORLD_SIZE - 1);
-    std::uniform_int_distribution<> randPosY(0, Environment::WORLD_SIZE - 1);
+void Agent::Respawn() {
+    std::uniform_int_distribution<> randPosX(0, MAX_OFFSET);
+    std::uniform_int_distribution<> randPosY(0, MAX_OFFSET);
 
     posX = randPosX(gen);
     posY = randPosY(gen);
@@ -20,7 +23,7 @@ void Agent::Update() {
     auto dir = static_cast<Directions>(randDir(gen));
 
     if (dir == Directions::Up && posY > 0) --posY;
-    if (dir == Directions::Right && posX < Environment::WORLD_SIZE - 1) ++posX;
-    if (dir == Directions::Down && posY < Environment::WORLD_SIZE - 1) ++posY;
+    if (dir == Directions::Right && posX < MAX_OFFSET) ++posX;
+    if (dir == Directions::Down && posY < MAX_OFFSET) ++posY;
     if (dir == Directions::Left && posX > 0) --posX;
 }

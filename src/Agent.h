@@ -4,11 +4,23 @@
 
 #pragma once
 #include <random>
+#include <array>
+#include <vector>
+#include "Config.h"
+
 
 class Agent {
 private:
     std::random_device rd;
     std::mt19937 gen;
+
+    static constexpr float ALPHA = 0.1f;
+    static constexpr float GAMMA = 0.9f;
+    float epsilon = 1.0f;
+    static constexpr float EPSILON_DECAY = 0.999f;
+    static constexpr float MIN_EPSILON = 0.05f;
+
+    std::vector<std::array<float, NUM_ACTIONS>> QTable;
 
     int posX{}, posY{};
 
@@ -25,5 +37,6 @@ public:
     [[nodiscard]] int GetAgentPosX() const {return posX;}
     [[nodiscard]] int GetAgentPosY() const {return posY;}
 
+    void Respawn();
     void Update();
 };
