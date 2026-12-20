@@ -24,7 +24,7 @@ private:
     static constexpr float ALPHA = 0.1f;
     static constexpr float GAMMA = 0.9f;
     float epsilon = 1.0f;
-    static constexpr float EPSILON_DECAY = 0.9999f;
+    static constexpr float EPSILON_DECAY = 0.995f;
     static constexpr float MIN_EPSILON = 0.05f;
 
     std::vector<std::array<float, NUM_ACTIONS>> QTable;
@@ -36,7 +36,7 @@ public:
     [[nodiscard]] Directions BestDirection(int state) const;
     Directions ChooseAction(int state);
 
-    void Respawn();
+    [[nodiscard]] float GetEpsilon() const {return epsilon;}
 
     void UpdateQTable(int oldState, Directions action, float reward, int nextState, bool done);
 };

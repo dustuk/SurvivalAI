@@ -36,10 +36,6 @@ Agent::Directions Agent::ChooseAction(int state) {
     }
 }
 
-void Agent::Respawn() {
-
-}
-
 void Agent::UpdateQTable(int oldState, Directions action, float reward, int nextState, bool done) {
     float maxNextQ = 0.0f;
     if (!done) {

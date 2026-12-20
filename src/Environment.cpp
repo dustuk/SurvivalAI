@@ -88,6 +88,7 @@ void Environment::Print() const {
     }
     std::cout << "gens: " << gens << "\n";
     std::cout << "steps: " << steps << "\n";
+    std::cout << "epsilon: " << GetEpsilon() << "\n";
     std::cout << "wins: " << wins << "\n";
     std::cout << "\n";
 }

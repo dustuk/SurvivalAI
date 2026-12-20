@@ -49,8 +49,8 @@ public:
     void Step(int state);
 
     [[nodiscard]] int GetGens() const {return gens;}
-    [[nodiscard]] int GetSteps() const {return steps;}
     [[nodiscard]] int GetWins() const {return wins;}
+    [[nodiscard]] float GetEpsilon() const {return agent.GetEpsilon();}
 
     int GetIndexState();
 

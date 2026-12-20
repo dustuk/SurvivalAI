@@ -45,16 +45,30 @@ void Renderer::DrawGrid2D(int startX, int startY, int cols, int rows, int cellSi
         DrawLine(startX + i * cellSize, startY, startX + i * cellSize, startY + rows * cellSize, color);
 }
 
+void Renderer::TogglePrinting() {
+    if (IsKeyPressed(KEY_P)) {
+        if (isPrinting) {
+            isPrinting = false;
+        } else {
+            isPrinting = true;
+        }
+    }
+
+    if (isPrinting) {
+        environment.Print();
+    }
+}
+
 void Renderer::DrawDebuggingInfo() {
-    DrawText(TextFormat("Steps: %i", environment.GetSteps()), 0, 0, 40, YELLOW);
-    DrawText(TextFormat("Wins: %i", environment.GetWins()), 200, 0, 40, YELLOW);
-    DrawText(TextFormat("Gens: %i", environment.GetGens()), 400, 0, 40, YELLOW);
+    DrawText(TextFormat("Epsilon: %.2f", environment.GetEpsilon()), 5, 10, 30, YELLOW);
+    DrawText(TextFormat("Wins: %i", environment.GetWins()), 200, 10, 30, YELLOW);
+    DrawText(TextFormat("Gens: %i", environment.GetGens()), 400, 10, 30, YELLOW);
 }
 
 void Renderer::Run() {
     while (!WindowShouldClose()) {
         environment.Update();
-        environment.Print();
+        TogglePrinting();
         BeginDrawing();
         ClearBackground(DARKGRAY);
         DrawGrid2D(0, HUD_HEIGHT, cols, rows, CELL_SIZE, GRAY);
