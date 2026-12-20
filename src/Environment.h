@@ -20,16 +20,22 @@ private:
     std::mt19937 gen;
 
     static constexpr int MAX_STEPS = 30;
+    static constexpr float REWARD_FOOD = 100.0f;
+    static constexpr float REWARD_STEP = -1.0f;
+    static constexpr float REWARD_TIMEOUT = -100.0f;
 
     std::array<std::array<CellStatus, WORLD_SIZE>, WORLD_SIZE> world{};
 
     int agentPosX{}, agentPosY{};
     int foodPosX{}, foodPosY{};
-    int dX{}, dY{};
-    int sX{}, sY{};
 
-    int IndexState{};
+    int nextState{}, oldState{};
+
     int steps{};
+    int gens{};
+    int wins{};
+
+    Agent::Directions action{};
 
     Agent agent;
 public:
@@ -39,9 +45,14 @@ public:
     [[nodiscard]] CellStatus GetCellStatus(int x, int y) const {return world[y][x];}
 
     void RespawnFood();
-    void Step();
+    void RespawnAgent();
+    void Step(int state);
 
-    void SetIndexState();
+    [[nodiscard]] int GetGens() const {return gens;}
+    [[nodiscard]] int GetSteps() const {return steps;}
+    [[nodiscard]] int GetWins() const {return wins;}
+
+    int GetIndexState();
 
     void Restart();
 

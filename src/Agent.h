@@ -10,6 +10,13 @@
 
 
 class Agent {
+public:
+    enum class Directions {
+        Up,
+        Right,
+        Down,
+        Left
+    };
 private:
     std::random_device rd;
     std::mt19937 gen;
@@ -17,31 +24,19 @@ private:
     static constexpr float ALPHA = 0.1f;
     static constexpr float GAMMA = 0.9f;
     float epsilon = 1.0f;
-    static constexpr float EPSILON_DECAY = 0.999f;
+    static constexpr float EPSILON_DECAY = 0.9999f;
     static constexpr float MIN_EPSILON = 0.05f;
 
     std::vector<std::array<float, NUM_ACTIONS>> QTable;
 
-    int posX{}, posY{};
-
-    enum class Directions {
-        Up,
-        Right,
-        Down,
-        Left
-    };
-
 public:
     Agent();
-
-    [[nodiscard]] int GetAgentPosX() const {return posX;}
-
-    [[nodiscard]] int GetAgentPosY() const {return posY;}
 
     Directions RandomDirection();
     [[nodiscard]] Directions BestDirection(int state) const;
     Directions ChooseAction(int state);
 
     void Respawn();
-    void Update(int state);
+
+    void UpdateQTable(int oldState, Directions action, float reward, int nextState, bool done);
 };

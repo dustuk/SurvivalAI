@@ -4,9 +4,7 @@
 
 #include "Agent.h"
 
-Agent::Agent() : gen(rd()),  QTable(TOTAL_STATES)  {
-    Respawn();
-}
+Agent::Agent() : gen(rd()),  QTable(TOTAL_STATES)  {}
 
 
 Agent::Directions Agent::RandomDirection() {
@@ -39,18 +37,23 @@ Agent::Directions Agent::ChooseAction(int state) {
 }
 
 void Agent::Respawn() {
-    std::uniform_int_distribution<> randPosX(0, MAX_OFFSET);
-    std::uniform_int_distribution<> randPosY(0, MAX_OFFSET);
 
-    posX = randPosX(gen);
-    posY = randPosY(gen);
 }
 
-void Agent::Update(int state) {
-    auto dir = ChooseAction(state);
+void Agent::UpdateQTable(int oldState, Directions action, float reward, int nextState, bool done) {
+    float maxNextQ = 0.0f;
+    if (!done) {
+        int bestActionIndex = static_cast<int>(BestDirection(nextState));
+        maxNextQ = QTable[nextState][bestActionIndex];
+    }
 
-    if (dir == Directions::Up && posY > 0) --posY;
-    if (dir == Directions::Right && posX < MAX_OFFSET) ++posX;
-    if (dir == Directions::Down && posY < MAX_OFFSET) ++posY;
-    if (dir == Directions::Left && posX > 0) --posX;
+    int actionIndex = static_cast<int>(action);
+    QTable[oldState][actionIndex] += ALPHA * (reward + GAMMA * maxNextQ - QTable[oldState][actionIndex]);
+
+    if (done) {
+        epsilon *= EPSILON_DECAY;
+        if (epsilon < MIN_EPSILON) {
+            epsilon = MIN_EPSILON;
+        }
+    }
 }

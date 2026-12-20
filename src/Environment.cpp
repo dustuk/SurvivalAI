@@ -11,6 +11,7 @@ Environment::Environment() : gen(rd()){
     }
 
     RespawnFood();
+    RespawnAgent();
 }
 
 void Environment::RespawnFood() {
@@ -27,34 +28,43 @@ void Environment::RespawnFood() {
     world[foodPosY][foodPosX] = CellStatus::Food;
 }
 
-void Environment::Step() {
+void Environment::RespawnAgent() {
+    world[agentPosY][agentPosX] = CellStatus::Empty;
+    std::uniform_int_distribution<> randPosX(0, MAX_OFFSET);
+    std::uniform_int_distribution<> randPosY(0, MAX_OFFSET);
+
+    agentPosX = randPosX(gen);
+    agentPosY = randPosY(gen);
+}
+
+void Environment::Step(int state) {
     world[agentPosY][agentPosX] = CellStatus::Empty;
 
-    agent.Update(IndexState);
+    action = agent.ChooseAction(state);
 
-    agentPosX = agent.GetAgentPosX();
-    agentPosY = agent.GetAgentPosY();
+    if (action == Agent::Directions::Up && agentPosY > 0) --agentPosY;
+    if (action == Agent::Directions::Right && agentPosX < MAX_OFFSET) ++agentPosX;
+    if (action == Agent::Directions::Down && agentPosY < MAX_OFFSET) ++agentPosY;
+    if (action == Agent::Directions::Left && agentPosX > 0) --agentPosX;
 
     world[agentPosY][agentPosX] = CellStatus::Agent;
     ++steps;
 }
 
-void Environment::SetIndexState() {
-    dX = foodPosX - agentPosX;
-    dY = foodPosY - agentPosY;
+int Environment::GetIndexState() {
+    int dX = foodPosX - agentPosX;
+    int dY = foodPosY - agentPosY;
 
-    sX = dX + MAX_OFFSET;
-    sY = dY + MAX_OFFSET;
+    int sX = dX + MAX_OFFSET;
+    int sY = dY + MAX_OFFSET;
 
-    IndexState = sX * AXIS_STATE_COUNT + sY;
+    return sX * AXIS_STATE_COUNT + sY;
 }
 
 void Environment::Restart() {
-    if (agentPosX == foodPosX && agentPosY == foodPosY || steps >= MAX_STEPS) {
-        RespawnFood();
-        agent.Respawn();
-        steps = 0;
-    }
+    RespawnFood();
+    RespawnAgent();
+    steps = 0;
 }
 
 void Environment::Print() const {
@@ -76,18 +86,35 @@ void Environment::Print() const {
         }
         std::cout << '\n';
     }
-    std::cout << "dX = " << dX << "\n";
-    std::cout << "dY = " << dY << "\n";
-    std::cout << "sX = " << sX << "\n";
-    std::cout << "sY = " << sY << "\n";
-    std::cout << "IndexState = " << IndexState << "\n";
-    std::cout << "steps = " << steps << "\n";
+    std::cout << "gens: " << gens << "\n";
+    std::cout << "steps: " << steps << "\n";
+    std::cout << "wins: " << wins << "\n";
     std::cout << "\n";
 }
 
 void Environment::Update() {
-    Restart();
-    SetIndexState();
-    Step();
+    float reward = REWARD_STEP;
+    bool done = false;
+
+    oldState = GetIndexState();
+    Step(oldState);
+    nextState = GetIndexState();
+
+    if (agentPosX == foodPosX && agentPosY == foodPosY) {
+        reward = REWARD_FOOD;
+        done = true;
+        ++wins;
+    } else if (steps >= MAX_STEPS) {
+        reward = REWARD_TIMEOUT;
+        done = true;
+    }
+
+    agent.UpdateQTable(oldState, action, reward, nextState, done);
+
+    if (done) {
+        Restart();
+        ++gens;
+    }
+
 }
 
