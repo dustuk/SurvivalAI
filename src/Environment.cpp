@@ -30,7 +30,7 @@ void Environment::RespawnFood() {
 void Environment::Step() {
     world[agentPosY][agentPosX] = CellStatus::Empty;
 
-    agent.Update();
+    agent.Update(IndexState);
 
     agentPosX = agent.GetAgentPosX();
     agentPosY = agent.GetAgentPosY();

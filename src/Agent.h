@@ -35,8 +35,13 @@ public:
     Agent();
 
     [[nodiscard]] int GetAgentPosX() const {return posX;}
+
     [[nodiscard]] int GetAgentPosY() const {return posY;}
 
+    Directions RandomDirection();
+    [[nodiscard]] Directions BestDirection(int state) const;
+    Directions ChooseAction(int state);
+
     void Respawn();
-    void Update();
+    void Update(int state);
 };
